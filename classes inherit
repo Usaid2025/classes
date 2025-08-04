@@ -1,0 +1,85 @@
+#include<iostream>
+using namespace std;
+class person
+{
+  protected:
+  string name;
+  int age;
+    public:
+    void setdata(string n,int a)
+    {
+        name=n;
+        age=a;
+    }
+    void showperson()
+    {
+        cout<<"Name: "<<name<<endl;
+        cout<<"Age: "<<age<<endl;
+    }
+};
+class teacher : public person  //Heirarchial Manner
+{
+    public:
+  void showteacher()
+  {
+      cout<<"Role: Teacher"<<endl;
+  }
+};
+class student : public person
+{
+    public:
+ void showstudent(){
+    cout<<"Role: Student"<<endl;
+
+}
+};
+class adminD{
+public:
+      void manageRec()
+      {
+          cout<<"Managing School Records....."<<endl;
+      }
+};
+class SubjectH{
+public:
+    void assignS()
+    {
+        cout<<"Assigning Subjects: Maths,Physics"<<endl;
+    }
+};
+class Multiteacher: public teacher,public adminD,public SubjectH
+{
+public: 
+      void fullrole()
+      {
+          cout<<"Multi-Role: Teacher + Admin + Subject Management"<<endl;
+      }
+};
+class Seniorstudent: public student
+{
+ public:
+       void projectW() 
+    {
+        cout<<"Seniot Student Working on AI Projects"<<endl;
+    }
+};
+
+int main()
+{
+   cout<<"----MultiTeacher (Multiple-Inheritance)----"<<endl;
+   Multiteacher m;
+   m.setdata("Usaid",21);
+   m.showperson();
+   m.showteacher();
+   m.manageRec();
+   m.fullrole();
+   m.assignS();
+   
+   cout << "\n=== SeniorStudent (Multilevel Inheritance) ===" << endl;
+    Seniorstudent s;
+    s.setdata("Usaid", 21);
+    s.showperson();
+    s.showstudent();
+    s.projectW();
+    return 0;
+}
